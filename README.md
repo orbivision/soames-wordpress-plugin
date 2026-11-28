@@ -136,7 +136,8 @@ leaks in.
 authoritative.** It was transcribed from the live `/etc/cron.d/soames-wp-cron` on
 **2026-09-17** and matched it byte for byte (1357 bytes). On **2026-09-29** (ORBI-82) it
 gained the `optima-express.orbivision.net` entry and a corrected comment; that exact file was
-installed back onto the server and the two matched by SHA-256 (1749 bytes). Nothing keeps the two in
+installed back onto the server and the two matched by SHA-256 (1749 bytes). On **2026-11-28**
+(ORBI-84) it gained `orbex.orbivision.net` (1952 bytes). Nothing keeps the two in
 step, so treat a disagreement as the repo being stale — and re-verify before relying
 on it.
 
@@ -172,8 +173,8 @@ Five things that are easy to get wrong, each of which broke it once:
   755. It was originally installed to `~/bin`, and `/home/<user>` is mode 0750, so
   `www-data` could not traverse into it. The entries failed before WP-CLI even started.
 - **One entry per subsite.** Cron queues are **per-site** on multisite. Only the sites
-  carrying a Netlify build hook need one — currently `soames.orbivision.net` and
-  `orbivision.net`.
+  carrying a Netlify build hook need one — currently `soames.orbivision.net`,
+  `orbivision.net`, `optima-express.orbivision.net` and `orbex.orbivision.net`.
 - **Never `>/dev/null`.** These entries failed silently for an entire debugging session
   because their output was discarded. A cron job that discards its errors cannot tell
   you it is broken. Rotate it instead of silencing it.

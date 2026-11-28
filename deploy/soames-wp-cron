@@ -12,8 +12,9 @@
 # next request, which ran the overdue event.
 #
 # Cron queues are PER-SITE on multisite, so EVERY subsite carrying a Netlify build
-# hook needs its own line below: soames.orbivision.net, orbivision.net, and (ORBI-82)
-# optima-express.orbivision.net. orbivision.orbivision.net has none. A hook-carrying
+# hook needs its own line below: soames.orbivision.net, orbivision.net,
+# optima-express.orbivision.net (ORBI-82) and orbex.orbivision.net (ORBI-84).
+# orbivision.orbivision.net has none. A hook-carrying
 # subsite missing from this file builds only when unrelated traffic happens to run
 # its cron — exactly the ORBI-77 symptom, rediscovered on 2026-09-29.
 #
@@ -21,3 +22,4 @@
 * * * * * www-data /usr/local/bin/wp --path=/var/www/html/orbivision.net/public_html cron event run --due-now --url=soames.orbivision.net >> /var/log/soames-cron.log 2>&1
 * * * * * www-data /usr/local/bin/wp --path=/var/www/html/orbivision.net/public_html cron event run --due-now --url=orbivision.net >> /var/log/soames-cron.log 2>&1
 * * * * * www-data /usr/local/bin/wp --path=/var/www/html/orbivision.net/public_html cron event run --due-now --url=optima-express.orbivision.net >> /var/log/soames-cron.log 2>&1
+* * * * * www-data /usr/local/bin/wp --path=/var/www/html/orbivision.net/public_html cron event run --due-now --url=orbex.orbivision.net >> /var/log/soames-cron.log 2>&1
