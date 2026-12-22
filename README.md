@@ -111,9 +111,22 @@ attribute is a MAJOR. The e2e tests are the practical test of which one you're m
 | `1.0.0` | `>= 0.1.18` | Companion WordPress theme folded in — no longer required (ORBI-58). Front-end unchanged, so no Astro theme bump. |
 | `0.9.0` | `>= 0.1.18` | First versioned release. Earlier theme versions predate this version line and were only ever paired by date. |
 
-Update this table in the same PR as any contract change. Nothing enforces it: a stale plugin
-against a fresh theme renders empty divs rather than erroring, which is precisely why the
-pairing has to be written down.
+Add a row for every release, including patches with unchanged requirements.
+Run `python3 bin/check_compatibility.py` before tagging. The release workflow
+checks this table against the plugin header before packaging. Run the offline
+tests with `python3 -B tests/test_compatibility.py` (Python 3, standard library).
+
+Update the [Download table](https://soames.app/download/) in WordPress (page 312)
+for the same release. Keep one row per version. Use the existing feature labels
+and formats. New pairing formats need parser and test changes in the same PR.
+The public page also caps pre-1.2.0 plugins at theme 0.1.23 and documents the
+blog image requirement for 1.2.1.
+
+After publication, a separate job runs `python3 bin/check_compatibility.py --live`
+against the tagged README, allowing time for the site rebuild. On failure the
+zip is already published. Check the reported version or fetch error, correct
+the page if needed, verify the rebuild, and rerun only the failed Download job.
+If the tagged README itself is incorrect, record the correction in a new release.
 
 ## Deploying
 
