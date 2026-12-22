@@ -1,0 +1,9 @@
+name: ORBI-103 reusable workflow smoke test
+on:
+  push:
+    branches: [codex/orbi-103-release-e2e]
+permissions:
+  contents: read
+jobs:
+  contract:
+    uses: ./.github/workflows/e2e.yml
