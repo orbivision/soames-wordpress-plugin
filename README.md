@@ -75,6 +75,18 @@ mirror for humans, and the release workflow **fails if the git tag doesn't match
 Releases are git tags `vX.Y.Z`; each one's GitHub Release carries the installable zip. See
 [CHANGELOG.md](CHANGELOG.md).
 
+### Release checks
+
+Before tagging, run `npm run lint:php` and `npm run test:e2e` locally. On a
+release tag, Actions checks the header and README, then calls the same PHP lint
+and WordPress Playwright jobs used on pull requests. Both must pass on the
+tagged commit before the zip can be built or published.
+
+If the suite fails, inspect the failing step, WordPress debug log and
+`e2e-report` artifact. For a transient runner failure, rerun failed jobs on
+the same tag. For a code failure, fix and test the code before tagging a new
+version. The separate Download check below runs after publication.
+
 ### What the numbers mean
 
 Blocks are a two-sided contract — this plugin emits `wp-block-soames-*` markup carrying
