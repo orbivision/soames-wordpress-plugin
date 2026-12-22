@@ -10,7 +10,7 @@ name: Release
 # unversioned and must stay that way — see bin/build-zip.sh.
 #
 # Releasing:
-#   1. bump the Version: header + add the CHANGELOG section, merge to main
+#   1. bump the Version: header + update CHANGELOG and compatibility row, merge to main
 #   2. git tag v0.9.0 && git push origin v0.9.0
 #
 # Step 2 with a tag that doesn't match the header fails the run (see "Verify" below)
@@ -51,6 +51,11 @@ jobs:
             exit 1
           fi
 
+      - name: Check README compatibility before packaging
+        run: |
+          python3 -B tests/test_compatibility.py
+          python3 bin/check_compatibility.py
+
       - name: Lint every PHP file
         run: |
           find . -name '*.php' -not -path './node_modules/*' -print0 \
@@ -83,3 +88,26 @@ jobs:
             build/soames-wordpress-plugin.zip \
             --title "$GITHUB_REF_NAME" \
             --notes-file release-notes.md
+
+  download:
+    name: Check published Download compatibility
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare tagged README with public table
+        run: |
+          for attempt in {1..6}; do
+            if python3 bin/check_compatibility.py --live; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 6 ]; then
+              echo "Waiting 45 seconds for the site rebuild ($attempt/6)."
+              sleep 45
+            fi
+          done
+          echo "::error::Zip already published. Check connectivity and WordPress page 312 at https://soames.app/download/. After fixing the issue and rebuilding, rerun only this failed job."
+          exit 1
