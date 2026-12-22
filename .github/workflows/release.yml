@@ -23,18 +23,16 @@ on:
       - 'v*.*.*'
 
 permissions:
-  contents: write        # needed to create the Release
+  contents: read
 
 jobs:
-  release:
-    name: Build + publish zip
+  preflight:
+    name: Verify release metadata
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
 
-      # No npm ci: build-zip.sh is bash + `zip` only. The Node tooling in this repo is
-      # for the e2e suite (see e2e.yml) and has nothing to do with the artifact.
       - name: Verify the tag matches the plugin header
         run: |
           set -euo pipefail
@@ -56,10 +54,19 @@ jobs:
           python3 -B tests/test_compatibility.py
           python3 bin/check_compatibility.py
 
-      - name: Lint every PHP file
-        run: |
-          find . -name '*.php' -not -path './node_modules/*' -print0 \
-            | xargs -0 -n1 -P4 php -l
+  # The local workflow runs lint and WordPress on the same commit as the tag.
+  contract:
+    needs: preflight
+    uses: ./.github/workflows/e2e.yml
+
+  release:
+    name: Build + publish zip
+    needs: contract
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
 
       - name: Build the zip
         run: bash bin/build-zip.sh
