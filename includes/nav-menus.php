@@ -32,12 +32,15 @@ add_action( 'after_setup_theme', function() {
  * on every load, because after that the checkbox is the user's to control — a plugin that
  * re-ticks it on every page view would make it impossible to turn off.
  *
- * Hooked on admin_head-nav-menus.php deliberately: nav-menus.php calls
- * wp_initial_nav_menu_meta_boxes() at the top of the file, so by the time admin_head fires
- * core has already written its list and there is nothing to race. The panels themselves are
- * rendered later in the body, so the corrected value is what they read.
+ * Core has run wp_initial_nav_menu_meta_boxes() before loading the admin header.
+ * Apply the correction before Screen Options reads it. On WordPress 7.2 the
+ * admin_head hook leaves the first visit showing the previous checkbox state.
  */
-add_action( 'admin_head-nav-menus.php', 'soames_unhide_docs_nav_menu_panel' );
+add_action( 'admin_enqueue_scripts', function ( $hook ) {
+	if ( 'nav-menus.php' === $hook ) {
+		soames_unhide_docs_nav_menu_panel();
+	}
+} );
 
 function soames_unhide_docs_nav_menu_panel() {
 	$user_id = get_current_user_id();

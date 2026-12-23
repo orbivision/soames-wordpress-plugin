@@ -1,0 +1,28 @@
+.soames-order {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+.soames-grip {
+	color: #50575e;
+	cursor: grab;
+}
+.soames-grip:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+	outline-offset: 2px;
+}
+.soames-grip:active,
+#the-list .ui-sortable-helper .soames-grip {
+	cursor: grabbing;
+}
+#the-list .ui-sortable-helper {
+	background: white;
+	box-shadow: 0 2px 8px #0002;
+}
+#the-list .soames-docs-order-placeholder {
+	background: #e5f1fa;
+	outline: 1px dashed var(--wp-admin-theme-color, #2271b1);
+}
+#the-list[aria-busy="true"] .soames-grip {
+	cursor: wait;
+}
