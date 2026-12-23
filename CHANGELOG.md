@@ -13,6 +13,9 @@ is a git tag `vX.Y.Z` whose GitHub Release carries the installable zip.
 
 ### Fixed
 
+- Show the Knowledge Base panel on the first Menus visit in WordPress 7.2.
+  Later visits still respect the editor’s preference.
+
 - Knowledge Base order numbers now follow a drag within the article's sibling group.
   Use the grip or focus it and press the up and down arrows. Escape cancels a drag.
 - Reordering requires the complete list in its default order. Clear filters and
