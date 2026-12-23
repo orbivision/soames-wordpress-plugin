@@ -9,6 +9,17 @@ is a git tag `vX.Y.Z` whose GitHub Release carries the installable zip.
 
 ## [Unreleased]
 
+## [2.0.1] — 2026-12-22
+
+### Fixed
+
+- Knowledge Base order numbers now follow a drag within the article's sibling group.
+  Use the grip or focus it and press the up and down arrows. Escape cancels a drag.
+- Reordering requires the complete list in its default order. Clear filters and
+  sorting, then use Screen Options to show all articles on one page.
+- Failed saves show a reload link. Parent articles keep their children when moved.
+  This admin-only patch keeps the same theme requirements as 2.0.0.
+
 ## [2.0.0] — 2026-11-22
 
 A **MAJOR** with a **security fix**: install it promptly, **after** theme `0.1.39`. The
@@ -427,7 +438,8 @@ not in release order, because there were no releases.
   invalid inside a paragraph (ORBI-43).
 - Soames admin submenu order (ORBI-37).
 
-[Unreleased]: https://github.com/orbivision/soames-wordpress-plugin/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/orbivision/soames-wordpress-plugin/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/orbivision/soames-wordpress-plugin/releases/tag/v2.0.1
 [1.2.0]: https://github.com/orbivision/soames-wordpress-plugin/releases/tag/v1.2.0
 [1.1.0]: https://github.com/orbivision/soames-wordpress-plugin/releases/tag/v1.1.0
 [1.0.1]: https://github.com/orbivision/soames-wordpress-plugin/releases/tag/v1.0.1
