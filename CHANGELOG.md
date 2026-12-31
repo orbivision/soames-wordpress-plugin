@@ -9,6 +9,12 @@ is a git tag `vX.Y.Z` whose GitHub Release carries the installable zip.
 
 ## [Unreleased]
 
+## [2.0.2] — 2026-12-31
+
+### Fixed
+
+- When WPGraphQL Yoast SEO Addon is active, return null for focuskw unless the viewer can edit the corresponding post or term. Public SEO fields remain available.
+
 ## [2.0.1] — 2026-12-22
 
 ### Fixed
